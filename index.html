@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acids and Alkalis - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fefce8;
+            color: #422006;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #fef08a;
+        }
+
+        .btn-action {
+            background-color: #ca8a04;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.2s;
+            cursor: pointer;
+            text-align: center;
+            border: none;
+        }
+
+        .btn-action:hover {
+            background-color: #a16207;
+            transform: translateY(-2px);
+        }
+
+        .drop-zone {
+            min-height: 100px;
+            border: 2px dashed #fde047;
+            border-radius: 1rem;
+            padding: 1rem;
+            background: #fffbeb;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-content: flex-start;
+        }
+
+        .drag-item {
+            background: white;
+            border: 1px solid #fef08a;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: grab;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .hazard-box {
+            transition: transform 0.3s ease;
+        }
+        .hazard-box:hover { transform: scale(1.05); }
+
+        .feedback-box {
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: none;
+        }
+        .feedback-success { background: #d1fae5; color: #065f46; display: block; border: 1px solid #6ee7b7; }
+        .feedback-error { background: #fee2e2; color: #991b1b; display: block; border: 1px solid #fca5a5; }
+
+        tr:nth-child(even) { background-color: #fffbeb; }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-yellow-900 mb-4 tracking-tighter uppercase">Acids & Alkalis</h1>
+            <div class="flex flex-wrap justify-center gap-4 text-sm font-bold uppercase tracking-widest text-yellow-700">
+                <span>pH Scale</span> • <span>Neutralisation</span> • <span>Hazards</span> • <span>Bases</span>
+            </div>
+        </header>
+
+        <!-- Learning Objectives -->
+        <div class="card border-l-8 border-yellow-500 bg-yellow-50">
+            <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">🎯 Learning Objectives</h2>
+            <ul class="list-disc list-inside space-y-2 text-yellow-900">
+                <li>Identify hazard symbols and safety precautions.</li>
+                <li>Distinguish between strong/weak and concentrated/dilute acids.</li>
+                <li>Compare the properties of acids and alkalis/bases.</li>
+            </ul>
+        </div>
+
+        <!-- Section 1: Introduction to Acids -->
+        <section class="card">
+            <h2 class="text-3xl font-bold text-yellow-900 mb-6">1. What are Acids?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                <div class="space-y-4">
+                    <p><strong>Acids</strong> are soluble compounds that generally have a <strong>sour taste</strong>. They are found in many everyday foods but can also be highly dangerous. For example, <strong>stomach acid</strong> contains hydrochloric acid and <strong>car batteries</strong> contain sulphuric acid.</p>
+                    <div class="bg-yellow-50 p-6 rounded-2xl border border-yellow-100">
+                        <p class="text-sm font-bold text-yellow-800 mb-3 uppercase">Common Weak Acids:</p>
+                        <ul class="text-xs space-y-2 grid grid-cols-2">
+                            <li>🍋 <strong>Lemon:</strong> Citric acid</li>
+                            <li>🥗 <strong>Vinegar:</strong> Ethanoic acid</li>
+                            <li>🥤 <strong>Fizzy drinks:</strong> Carbonic acid</li>
+                            <li>☕ <strong>Tea:</strong> Tannic acid</li>
+                            <li>🍇 <strong>Grapes:</strong> Tartaric acid</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bg-yellow-900 p-8 rounded-3xl text-white shadow-xl relative overflow-hidden text-center">
+                    <h4 class="text-xs font-bold text-yellow-400 uppercase mb-4 tracking-widest">Strong Laboratory Acids</h4>
+                    <div class="space-y-3 font-mono text-sm">
+                        <p class="p-2 bg-white/10 rounded">Hydrochloric Acid (HCl)</p>
+                        <p class="p-2 bg-white/10 rounded">Sulphuric Acid (H₂SO₄)</p>
+                        <p class="p-2 bg-white/10 rounded">Nitric Acid (HNO₃)</p>
+                    </div>
+                    <p class="mt-6 text-[10px] italic text-yellow-200">Strong acids are poisonous and inorganic.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Hazard Symbols -->
+        <section class="card border-t-8 border-red-500">
+            <h2 class="text-3xl font-bold text-red-900 mb-6">2. Safety and Hazards</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="hazard-box bg-red-50 p-6 rounded-2xl border border-red-200 flex items-center gap-6">
+                    <svg viewBox="0 0 100 100" class="w-24 h-24">
+                        <rect x="10" y="10" width="80" height="80" fill="white" stroke="#ef4444" stroke-width="4" transform="rotate(45 50 50)"/>
+                        <path d="M35 55 L35 45 M65 55 L65 45 M30 40 L40 40 M60 40 L70 40" stroke="black" stroke-width="3"/>
+                        <path d="M35 60 Q50 80 65 60" fill="none" stroke="black" stroke-width="2"/>
+                        <rect x="30" y="65" width="40" height="5" fill="black"/>
+                    </svg>
+                    <div>
+                        <h4 class="font-bold text-red-800 uppercase text-sm">Corrosive</h4>
+                        <p class="text-xs text-red-900">Can burn through skin and materials. Found in <strong>concentrated</strong> acids.</p>
+                    </div>
+                </div>
+                <div class="hazard-box bg-orange-50 p-6 rounded-2xl border border-orange-200 flex items-center gap-6">
+                    <svg viewBox="0 0 100 100" class="w-24 h-24">
+                        <rect x="10" y="10" width="80" height="80" fill="white" stroke="#f97316" stroke-width="4" transform="rotate(45 50 50)"/>
+                        <text x="50" y="70" text-anchor="middle" font-size="50" font-weight="bold" fill="black">!</text>
+                    </svg>
+                    <div>
+                        <h4 class="font-bold text-orange-800 uppercase text-sm">Irritant</h4>
+                        <p class="text-xs text-orange-900">May cause redness or blistering. Found in <strong>dilute</strong> acids (lots of water added).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Bases vs Alkalis -->
+        <section class="card border-t-8 border-sky-600">
+            <h2 class="text-3xl font-bold text-sky-900 mb-6">3. Bases and Alkalis</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="space-y-4">
+                    <p class="text-sm">Bases are substances that <strong>neutralise</strong> acids. They are slippery/soapy to the touch. A <strong>wasp sting</strong> is alkaline, which is why it can be neutralised by a weak acid like vinegar.</p>
+                    <div class="p-4 bg-sky-900 text-white rounded-2xl shadow-lg">
+                        <h4 class="text-xs font-bold text-sky-300 uppercase mb-2">The Golden Rule</h4>
+                        <p class="text-sm italic">"All Alkalis are Bases, but not all Bases are Alkalis."</p>
+                        <p class="text-[10px] mt-2 text-sky-100">Alkalis are simply <strong>soluble bases</strong> (bases that dissolve in water).</p>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left border-collapse border border-sky-100">
+                        <tr class="bg-sky-600 text-white font-bold">
+                            <th class="p-2 border">Substance</th>
+                            <th class="p-2 border">Base/Alkali Name</th>
+                        </tr>
+                        <tr><td class="p-2 border">Bleach</td><td class="p-2 border">Sodium hydroxide (Alkali)</td></tr>
+                        <tr><td class="p-2 border">Baking Soda</td><td class="p-2 border">Sodium bicarbonate</td></tr>
+                        <tr><td class="p-2 border">Toothpaste</td><td class="p-2 border">Calcium carbonate</td></tr>
+                        <tr><td class="p-2 border">Soap</td><td class="p-2 border">Potassium hydroxide (Alkali)</td></tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Johnny's Shopping Task -->
+        <section class="card bg-yellow-50">
+            <h2 class="text-3xl font-bold text-yellow-900 mb-6 text-center">4. Task: Johnny's Shopping Sorter</h2>
+            <p class="text-center text-sm mb-8">Drag each item into the correct category based on whether it is acidic or basic.</p>
+            
+            <div id="drag-items" class="flex flex-wrap justify-center gap-3 mb-10">
+                <div class="drag-item" draggable="true" id="item-vinegar">Vinegar</div>
+                <div class="drag-item" draggable="true" id="item-toothpaste">Toothpaste</div>
+                <div class="drag-item" draggable="true" id="item-tea">Teabags</div>
+                <div class="drag-item" draggable="true" id="item-soap">Liquid Soap</div>
+                <div class="drag-item" draggable="true" id="item-bleach">Bleach</div>
+                <div class="drag-item" draggable="true" id="item-cola">Coca-Cola</div>
+                <div class="drag-item" draggable="true" id="item-baking">Baking Soda</div>
+                <div class="drag-item" draggable="true" id="item-lemons">Lemons</div>
+                <div class="drag-item" draggable="true" id="item-fairy">Fairy Liquid</div>
+                <div class="drag-item" draggable="true" id="item-grapes">Grapes</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-2">
+                    <h4 class="text-sm font-bold text-yellow-800 uppercase text-center">Acidic Items</h4>
+                    <div id="zone-acids" class="drop-zone"></div>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="text-sm font-bold text-yellow-800 uppercase text-center">Basic/Alkaline Items</h4>
+                    <div id="zone-bases" class="drop-zone"></div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <button onclick="checkShoppingTask()" class="btn-action px-12">Verify Shopping List</button>
+                <div id="shopping-fb" class="feedback-box"></div>
+            </div>
+        </section>
+
+        <!-- Section 5: Forensic Case Study -->
+        <section class="card border-t-8 border-slate-900 bg-slate-900 text-white">
+            <div class="flex items-center gap-6 mb-8">
+                <span class="text-6xl">🔍</span>
+                <div>
+                    <h2 class="text-3xl font-extrabold text-yellow-400 uppercase tracking-tighter">Forensic Case Study</h2>
+                    <p class="text-sm text-slate-400 uppercase tracking-widest">Case: Dangerous Liquid Attack</p>
+                </div>
+            </div>
+            
+            <div class="bg-white/5 p-6 rounded-2xl border border-white/10 mb-8 leading-relaxed text-sm">
+                <p class="mb-4">A dangerous liquid was used in an attack, causing serious burns. Forensic tests show the liquid is <strong>neutralised by Sodium Hydroxide</strong>. The liquid was originally found inside a <strong>car battery</strong>.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div class="space-y-4">
+                        <div>
+                            <p class="font-bold text-yellow-400 mb-1">1. What is this liquid?</p>
+                            <select id="case-q1" class="w-full bg-slate-800 text-xs p-2 rounded outline-none border border-slate-700">
+                                <option value="">Select...</option><option value="acid">An Acid</option><option value="alkali">An Alkali</option>
+                            </select>
+                        </div>
+                        <div>
+                            <p class="font-bold text-yellow-400 mb-1">2. Was it dilute or concentrated?</p>
+                            <select id="case-q2" class="w-full bg-slate-800 text-xs p-2 rounded outline-none border border-slate-700">
+                                <option value="">Select...</option><option value="dilute">Dilute</option><option value="concentrated">Concentrated</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="font-bold text-yellow-400 mb-1">3. Identify the specific acid:</p>
+                            <input type="text" id="case-q3" class="w-full bg-slate-800 text-xs p-2 rounded border border-slate-700 outline-none" placeholder="Enter name...">
+                        </div>
+                        <div>
+                            <p class="font-bold text-yellow-400 mb-1">4. Describe the hazard:</p>
+                            <input type="text" id="case-q4" class="w-full bg-slate-800 text-xs p-2 rounded border border-slate-700 outline-none" placeholder="What does it do?">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="checkForensic()" class="btn-action bg-yellow-500 text-slate-900 border-none w-full py-3 font-bold uppercase">Submit Forensic Report</button>
+            <div id="forensic-fb" class="mt-4 feedback-box"></div>
+        </section>
+
+        <!-- Final Plenary -->
+        <section class="card bg-yellow-900 text-white text-center">
+            <h2 class="text-4xl font-extrabold mb-10 text-yellow-300 uppercase tracking-tighter">Final Knowledge Check</h2>
+            <div class="max-w-2xl mx-auto space-y-4 text-sm text-left">
+                <div class="flex items-center justify-between p-3 bg-white/10 rounded-xl">
+                    <span>1. Acids generally have a sour taste.</span>
+                    <select id="p1" class="bg-yellow-800 text-white rounded px-2 outline-none border border-yellow-700">
+                        <option value="">...</option><option value="true">True</option><option value="false">False</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-white/10 rounded-xl">
+                    <span>2. Bases are oily and sweet.</span>
+                    <select id="p2" class="bg-yellow-800 text-white rounded px-2 outline-none border border-yellow-700">
+                        <option value="">...</option><option value="true">True</option><option value="false">False</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-white/10 rounded-xl">
+                    <span>3. All bases are alkalis.</span>
+                    <select id="p3" class="bg-yellow-800 text-white rounded px-2 outline-none border border-yellow-700">
+                        <option value="">...</option><option value="true">True</option><option value="false">False</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-white/10 rounded-xl">
+                    <span>4. Dilute acids contain a lot of water.</span>
+                    <select id="p4" class="bg-yellow-800 text-white rounded px-2 outline-none border border-yellow-700">
+                        <option value="">...</option><option value="true">True</option><option value="false">False</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-white/10 rounded-xl">
+                    <span>5. Vinegar can be used on a wasp sting.</span>
+                    <select id="p5" class="bg-yellow-800 text-white rounded px-2 outline-none border border-yellow-700">
+                        <option value="">...</option><option value="true">True</option><option value="false">False</option>
+                    </select>
+                </div>
+            </div>
+            <button onclick="checkPlenary()" class="btn-action bg-white text-yellow-900 mt-12 px-12 text-lg font-bold">Check My Score</button>
+            <div id="plenary-result" class="mt-6 text-3xl font-bold text-yellow-300 h-10"></div>
+        </section>
+
+    </div>
+
+    <footer class="py-12 bg-yellow-100 text-center text-yellow-600 text-xs uppercase tracking-widest border-t border-yellow-200">
+        <p>© 2026 Science Mastery Series • Acids and Alkalis Module</p>
+    </footer>
+
+    <script>
+        // Drag and Drop Logic
+        const dragItems = document.querySelectorAll('.drag-item');
+        const dropZones = document.querySelectorAll('.drop-zone');
+        let draggedItem = null;
+
+        dragItems.forEach(item => {
+            item.addEventListener('dragstart', () => {
+                draggedItem = item;
+                item.style.opacity = '0.5';
+            });
+            item.addEventListener('dragend', () => {
+                item.style.opacity = '1';
+                draggedItem = null;
+            });
+        });
+
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragover', (e) => e.preventDefault());
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                if (draggedItem) zone.appendChild(draggedItem);
+            });
+        });
+
+        function checkShoppingTask() {
+            const acids = ['item-vinegar', 'item-tea', 'item-cola', 'item-lemons', 'item-grapes'];
+            const bases = ['item-toothpaste', 'item-soap', 'item-bleach', 'item-baking', 'item-fairy'];
+            
+            let acidZoneItems = Array.from(document.getElementById('zone-acids').children).map(i => i.id);
+            let baseZoneItems = Array.from(document.getElementById('zone-bases').children).map(i => i.id);
+
+            let correctAcids = acidZoneItems.filter(i => acids.includes(i)).length;
+            let correctBases = baseZoneItems.filter(i => bases.includes(i)).length;
+            let wrongAcids = acidZoneItems.filter(i => !acids.includes(i)).length;
+            let wrongBases = baseZoneItems.filter(i => !bases.includes(i)).length;
+
+            const fb = document.getElementById('shopping-fb');
+            if (correctAcids === 5 && correctBases === 5 && wrongAcids === 0 && wrongBases === 0) {
+                fb.innerText = "✓ Perfect! Johnny is impressed. All items categorized correctly.";
+                fb.className = "feedback-box feedback-success";
+            } else {
+                fb.innerText = `Keep trying! You have ${correctAcids + correctBases} items correct out of 10. Hint: Lemons and Grapes are organic acids.`;
+                fb.className = "feedback-box feedback-error";
+            }
+        }
+
+        function checkForensic() {
+            const q1 = document.getElementById('case-q1').value;
+            const q2 = document.getElementById('case-q2').value;
+            const q3 = document.getElementById('case-q3').value.toLowerCase().trim();
+            const q4 = document.getElementById('case-q4').value.toLowerCase().trim();
+
+            const fb = document.getElementById('forensic-fb');
+            let score = 0;
+            if (q1 === 'acid') score++;
+            if (q2 === 'concentrated') score++;
+            if (q3.includes('sulphuric')) score++;
+            if (q4.includes('corrosive') || q4.includes('burn')) score++;
+
+            if (score === 4) {
+                fb.innerText = "✓ Investigation Complete! Accurate forensic report submitted.";
+                fb.className = "feedback-box feedback-success";
+            } else {
+                fb.innerText = `Report incomplete. You scored ${score}/4. Remember: Car batteries contain strong H₂SO₄.`;
+                fb.className = "feedback-box feedback-error";
+            }
+        }
+
+        function checkPlenary() {
+            let score = 0;
+            if (document.getElementById('p1').value === 'true') score++;
+            if (document.getElementById('p2').value === 'false') score++;
+            if (document.getElementById('p3').value === 'false') score++;
+            if (document.getElementById('p4').value === 'true') score++;
+            if (document.getElementById('p5').value === 'true') score++;
+            
+            const res = document.getElementById('plenary-result');
+            res.innerText = `Final Score: ${score}/5`;
+            res.style.color = score >= 4 ? "#bef264" : "#fca5a5";
+        }
+    </script>
+</body>
+</html>
